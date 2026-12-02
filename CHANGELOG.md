@@ -5,6 +5,12 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.3 — 2026-12-02
+
+### Added
+
+- A note under Servers running Stoots: run your own and want it listed? Email hello@stuxie.dev
+
 ## v0.2.2 — 2026-12-02
 
 ### Fixed
