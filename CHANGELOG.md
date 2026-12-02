@@ -5,6 +5,23 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.0 — 2026-12-02
+
+### Added
+
+- A roadmap page at `/roadmap`, read from Stoots' `ROADMAP.md` on GitHub and refreshed every hour, linked from the header, the home page and the sitemap
+- A "Beta" tag beside the name on every page, switched with `BETA_MODE`
+- A "Get involved" section on the home page: feature requests and bug reports are welcome, talk to us before a pull request, using AI is fine if you understand and review the result yourself, and security problems go privately to hello@stuxie.dev
+
+### Changed
+
+- The site is out of coming soon mode
+
+### Fixed
+
+- A thin line at the right edge of the gradient buttons
+- The tagline under the logo sat left of centre
+
 ## v0.1.2 — 2026-12-02
 
 ### Changed

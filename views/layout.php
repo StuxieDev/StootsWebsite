@@ -116,11 +116,12 @@ function header_html(): string
 {
     $s = site();
     return '<header class="top">'
-        . '<a class="brand" href="/"><img src="' . e(asset('img/logo.svg')) . '" alt="" width="36" height="36"><span>Stoots</span></a>'
+        . '<a class="brand" href="/"><img src="' . e(asset('img/logo.svg')) . '" alt="" width="36" height="36"><span>Stoots</span>' . (BETA_MODE ? ' <span class="beta-tag" title="Stoots is in beta">Beta</span>' : '') . '</a>'
         . '<nav class="top-links" aria-label="Main">'
         . '<a href="' . e($s['docs_url']) . '" rel="noopener">Docs</a>'
         . '<a href="' . e($s['github_url']) . '" rel="noopener">GitHub</a>'
         . '<a href="' . e($s['releases_url']) . '" rel="noopener">Releases</a>'
+        . '<a href="/roadmap">Roadmap</a>'
         . '<a href="/legal">Boring Legal Stuff</a>'
         . '</nav></header>';
 }

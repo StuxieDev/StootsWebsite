@@ -13,7 +13,9 @@ links to the [docs](https://docs.stoots.stuxie.dev), the [source](https://github
 [releases](https://github.com/StuxieDev/Stoots/releases).
 
 - A home page with Stoots' features, a Docker Compose example, moving from GoToSocial, and the servers running it
-- Launches in **coming soon mode**: a holding page with the logo, tagline and links to GitHub and the docs
+- A **roadmap** page at `/roadmap`, read from Stoots' own `ROADMAP.md` (refreshed hourly), so it never drifts
+- A **Beta** tag beside the name on every page while Stoots is in beta (`BETA_MODE`)
+- A **coming soon** holding page (logo, tagline, links to GitHub and the docs) for when `COMING_SOON_MODE` is on
 - **Boring Legal Stuff** at `/legal` (privacy, terms and ethics, cookies, imprint, disclaimer, opt-out), a changelog
   and a sitemap (`/sitemap` and `/sitemap.xml`)
 - Plain PHP and CSS: no framework, no build step, no JavaScript, nothing to install. No cookies, no analytics, no
@@ -72,7 +74,8 @@ On Windows, use `dev-server.bat`. In dev mode the real site always shows; add `?
 |---|---|---|
 | `SITE_URL` | `https://stoots.stuxie.dev` | Canonical links, Open Graph and the sitemap |
 | `SITE_ALT_URLS` | `[]` | Other addresses serving the same copy; visitors stay on the one they came in on |
-| `COMING_SOON_MODE` | `false` (`true` in `deploy/live.config.php` and `deploy/staging.config.php`) | Every address shows the coming soon page, apart from `/legal…`, `/changelog` and `/sitemap` |
+| `COMING_SOON_MODE` | `false` | Every address shows the coming soon page, apart from `/legal…`, `/changelog`, `/roadmap` and `/sitemap` |
+| `BETA_MODE` | `true` | Shows a "Beta" tag beside the name on every page. Set to `false` once Stoots leaves beta |
 | `MAINTENANCE_MODE` | `false` | Every address shows a "back soon" page with HTTP 503 and `Retry-After`. A `maintenance.flag` file beside `config.php` does the same |
 | `MAINTENANCE_RETRY_AFTER` | `3600` | The `Retry-After` value, in seconds |
 | `DEBUG_MODE` | `false` (`true` on staging) | Allows `?debug` on any address: PHP errors shown, holding pages skipped |
@@ -100,8 +103,8 @@ Stuxedo. Deploys need these repository secrets; until they're set, the deploy st
 Both sites live in StuxieDev's Stuxedo Web account: live in `~/stoots`, staging in `~/stoots-staging`, each with its `public/` folder as the domain's document root. The secrets are set per GitHub environment (`live`, `staging`).
 
 The first deploy to each site creates its `config.php` from `deploy/<site>.config.php`; after that the server's own
-`config.php` is never overwritten. Both start in coming soon mode: set `COMING_SOON_MODE` to `false` in the server's
-`config.php` to launch.
+`config.php` is never overwritten, so switch `COMING_SOON_MODE`, `BETA_MODE` and the rest there (a new line like
+`define('BETA_MODE', false);` turns the Beta tag off).
 
 ## Versioning
 

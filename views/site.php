@@ -59,6 +59,7 @@ function site_pages(): array
             '/' => ['Home', 'What Stoots is, what it does, and how to get started or move from GoToSocial.'],
         ],
         'About the site' => [
+            '/roadmap'   => ['Roadmap', 'What’s planned for Stoots next, straight from the project’s roadmap.'],
             '/changelog' => ['Changelog', 'Every release of this website and what changed in it.'],
             '/sitemap'   => ['Sitemap', 'This page: everything on the site.'],
         ],
