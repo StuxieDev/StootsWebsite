@@ -8,7 +8,7 @@ require_once __DIR__ . '/layout.php';
 
 $s = site();
 
-// The settings are GoToSocial's GTS_ names, which Stoots reads unchanged. STOOTS_ names are on the roadmap for 0.2.
+// Stoots 0.2 reads STOOTS_ settings; GoToSocial's GTS_ names still work too.
 $compose = <<<'YAML'
 services:
   stoots:
@@ -16,10 +16,10 @@ services:
     container_name: stoots
     user: 1000:1000
     environment:
-      GTS_HOST: social.example.org
-      GTS_DB_TYPE: sqlite
-      GTS_DB_ADDRESS: /stoots/storage/sqlite.db
-      GTS_LETSENCRYPT_ENABLED: "true"
+      STOOTS_HOST: social.example.org
+      STOOTS_DB_TYPE: sqlite
+      STOOTS_DB_ADDRESS: /stoots/storage/sqlite.db
+      STOOTS_LETSENCRYPT_ENABLED: "true"
     ports:
       - "443:8080"
       - "80:80"
@@ -67,9 +67,9 @@ $body = '<section class="hero">'
 
     . '<section class="card prose" id="get-started">'
     . '<h2>Get started</h2>'
-    . '<p>The quickest way is Docker Compose with SQLite. Save this as <code>docker-compose.yaml</code>, set <code>GTS_HOST</code> to your server&#8217;s domain, and run <code>docker compose up -d</code>:</p>'
+    . '<p>The quickest way is Docker Compose with SQLite. Save this as <code>docker-compose.yaml</code>, set <code>STOOTS_HOST</code> to your server&#8217;s domain, and run <code>docker compose up -d</code>:</p>'
     . '<pre><code>' . e($compose) . '</code></pre>'
-    . '<p>Your database and media live in <code>/stoots/storage</code> inside the container. Stoots reads its settings from <code>GTS_</code> environment variables or a <code>config.yaml</code>; the <a href="' . e($s['install_url']) . '" rel="noopener">installation guide</a> covers reverse proxies, Postgres, running without Docker and creating your first account.</p>'
+    . '<p>Your database and media live in <code>/stoots/storage</code> inside the container. Stoots reads its settings from <code>STOOTS_</code> environment variables (GoToSocial&#8217;s <code>GTS_</code> names work too) or a <code>config.yaml</code>; the <a href="' . e($s['install_url']) . '" rel="noopener">installation guide</a> covers reverse proxies, Postgres, running without Docker and creating your first account.</p>'
     . '</section>'
 
     . '<section class="card prose" id="moving">'
