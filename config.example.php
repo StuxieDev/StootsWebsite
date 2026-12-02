@@ -48,6 +48,11 @@ if (!defined('COMING_SOON_MODE')) {
 
 // Debug mode: lets you add ?debug to any address to debug that page. It shows PHP errors and a debug banner, and
 // gets you past maintenance and coming soon mode to the real site. Leave it off on the live site unless you need it.
+// Shows a "Beta" tag beside the name on every page. Set to false once Stoots leaves beta.
+if (!defined('BETA_MODE')) {
+    define('BETA_MODE', true);
+}
+
 if (!defined('DEBUG_MODE')) {
     define('DEBUG_MODE', false);
 }

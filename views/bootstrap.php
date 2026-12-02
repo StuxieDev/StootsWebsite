@@ -18,6 +18,7 @@ foreach ([
     'MAINTENANCE_MODE' => false,
     'MAINTENANCE_RETRY_AFTER' => 3600,
     'COMING_SOON_MODE' => false,
+    'BETA_MODE' => true,
     'DEBUG_MODE' => false,
 ] as $setting => $default) {
     if (!defined($setting)) {

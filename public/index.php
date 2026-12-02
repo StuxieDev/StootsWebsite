@@ -73,7 +73,7 @@ if ($path === 'sitemap.xml') {
 // Maintenance and coming soon mode (config.php): one holding page for every address. The legal pages, the changelog
 // and the sitemap stay readable in coming soon mode.
 $gate = site_gate();
-$alwaysOpen = $path === 'legal' || strpos($path, 'legal/') === 0 || $path === 'changelog' || $path === 'sitemap';
+$alwaysOpen = $path === 'legal' || strpos($path, 'legal/') === 0 || $path === 'changelog' || $path === 'roadmap' || $path === 'sitemap';
 if ($gate === 'maintenance' || ($gate === 'soon' && !$alwaysOpen)) {
     require SITE_VIEWS . '/holding.php';
     exit();
@@ -91,6 +91,7 @@ $views = [
     ''          => 'home.php',
     'legal'     => 'legal.php',
     'changelog' => 'changelog.php',
+    'roadmap'   => 'roadmap.php',
     'sitemap'   => 'sitemap.php',
 ];
 if (isset($views[$path])) {

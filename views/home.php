@@ -80,7 +80,7 @@ $body = '<section class="hero">'
     . '<li>Start it again: <code>docker compose up -d</code>.</li></ol>'
     . '<p>Treat the move as one way: going back to GoToSocial afterwards isn&#8217;t supported. Without Docker, swap the binary and the <code>web</code> folder from a <a href="' . e($s['releases_url']) . '" rel="noopener">release archive</a> instead. The <a href="' . e($s['migrating_url']) . '" rel="noopener">Moving to Stoots guide</a> has the details.</p>'
     . '<h3>From Mastodon, Akkoma, Misskey and others</h3>'
-    . '<p>You can move your account today with an account alias and a move, then import your follows, blocks and mutes. Moving a whole server from Mastodon, Akkoma or Misskey in one go is on the <a href="' . e($s['roadmap_url']) . '" rel="noopener">roadmap</a>.</p>'
+    . '<p>You can move your account today with an account alias and a move, then import your follows, blocks and mutes. Moving a whole server from Mastodon, Akkoma or Misskey in one go is on the <a href="/roadmap">roadmap</a>.</p>'
     . '</section>'
 
     . '<section class="card prose" id="servers">'
@@ -88,12 +88,21 @@ $body = '<section class="hero">'
     . '<ul>' . $servers . '</ul>'
     . '</section>'
 
+    . '<section class="card prose" id="get-involved">'
+    . '<h2>Get involved</h2>'
+    . '<p><strong>Every feature request and bug report is welcome.</strong> Open an <a href="' . e($s['issues_url']) . '" rel="noopener">issue on GitHub</a> and tell us what you need or what went wrong.</p>'
+    . '<p><strong>Talk to us before you open a pull request.</strong> Start with an issue, so we can agree on the change together before you put work into it.</p>'
+    . '<p><strong>Using AI is fine, if you understand the result.</strong> You can use AI to help you write code, and to find bugs or security problems. But you must be able to read, understand and review your code and pull request yourself, as a person. We know some people use AI as an accessibility tool, and you&#8217;re very welcome here. Pull requests from people using AI without understanding what it produced won&#8217;t be accepted.</p>'
+    . '<p><strong>Found a security problem? Tell us privately first.</strong> Please don&#8217;t open a pull request or discuss it publicly. Email <a href="mailto:hello@stuxie.dev">hello@stuxie.dev</a> or use GitHub&#8217;s <a href="' . e($s['github_url']) . '/security/advisories/new" rel="noopener">private vulnerability reporting</a>. Security issues are our highest priority.</p>'
+    . '<p>The full guide is in <a href="' . e($s['github_url']) . '/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a>.</p>'
+    . '</section>'
+
     . '<section class="card prose" id="links">'
     . '<h2>Links</h2>'
     . '<ul><li><a href="' . e($s['docs_url']) . '" rel="noopener">Documentation</a>: installing, configuring and running Stoots.</li>'
     . '<li><a href="' . e($s['github_url']) . '" rel="noopener">Source code on GitHub</a>, and <a href="' . e($s['issues_url']) . '" rel="noopener">issues</a> for bugs and ideas.</li>'
     . '<li><a href="' . e($s['releases_url']) . '" rel="noopener">Releases</a>: binary archives and container images.</li>'
-    . '<li><a href="' . e($s['roadmap_url']) . '" rel="noopener">Roadmap</a>: what&#8217;s planned next.</li></ul>'
+    . '<li><a href="/roadmap">Roadmap</a>: what&#8217;s planned next.</li></ul>'
     . '</section>';
 
 render_page([
