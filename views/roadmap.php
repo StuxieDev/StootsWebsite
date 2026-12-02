@@ -119,6 +119,6 @@ if (!defined('ROADMAP_PARSER_ONLY')) {
     $github = 'https://github.com/StuxieDev/Stoots/blob/main/ROADMAP.md';
     $body = $md !== null
         ? renderRoadmapMarkdown($md) . '<p class="roadmap-source">This page shows <a href="' . e($github) . '" rel="noopener">ROADMAP.md</a> from the Stoots repository, refreshed every hour.</p>'
-        : '<p>The roadmap couldn&#8217;t be loaded just now. You can read it on GitHub: <a href="' . e($github) . '" rel="noopener">ROADMAP.md</a>.</p>';
+        : '<p>The roadmap couldn’t be loaded just now. You can read it on GitHub: <a href="' . e($github) . '" rel="noopener">ROADMAP.md</a>.</p>';
     render_prose_page('/roadmap', 'Roadmap', 'What’s planned for Stoots next.', $body, null);
 }
