@@ -9,7 +9,7 @@ define('SITE_URL', 'https://stoots.stuxie.dev');
 
 // The site launches in coming soon mode (the legal pages, changelog and sitemap stay readable). Set this to false in
 // the server's config.php to launch it.
-define('COMING_SOON_MODE', true);
+define('COMING_SOON_MODE', false);
 define('MAINTENANCE_MODE', false);
 define('SITE_ENV', 'production');
 define('DEBUG_MODE', false);

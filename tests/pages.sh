@@ -92,7 +92,7 @@ NOT_FOUND='Nothing here'
 HOME_TEXT='What is Stoots?'
 SOON='Stoots is coming soon.'
 MAINT='Stoots will be back soon.'
-PAGES="/ /legal /legal/privacy /legal/terms /legal/cookies /legal/imprint /legal/disclaimer /legal/opt-out /changelog /sitemap"
+PAGES="/ /legal /legal/privacy /legal/terms /legal/cookies /legal/imprint /legal/disclaimer /legal/opt-out /changelog /roadmap /sitemap"
 FOOTER=('href="/legal">Boring Legal Stuff</a><a href="/sitemap">Sitemap</a>' "&copy; $YEAR <a href=\"https://stuxie.dev\" rel=\"noopener\">StuxieDev</a>" 'href="mailto:hello@stuxie.dev"' '<a class="footer-project" href="https://projects.stuxie.dev" rel="noopener">A StuxieDev Project</a>' 'based on GoToSocial' '!Stux.Group' '!codeberg')
 
 echo "# Live (the default)"
@@ -107,8 +107,10 @@ expect /legal/terms 200 'England and Wales'
 expect /legal/privacy 200 'ico.org.uk' 'Stuxedo'
 expect /legal/nope 404 "$NOT_FOUND"
 expect /changelog 200 'cl-badge' "v$VERSION" 'cl-added'
-expect /sitemap 200 '<h1>Sitemap</h1>' 'legal-grid' 'href="/"' 'href="/changelog"' 'href="/legal"' 'href="/legal/privacy"' 'href="/legal/terms"' 'href="/legal/cookies"' 'href="/legal/imprint"' 'href="/legal/disclaimer"' 'href="/legal/opt-out"' 'href="/sitemap.xml"'
-expect /sitemap.xml 200 '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' '<loc>https://stoots.stuxie.dev/</loc>' '<loc>https://stoots.stuxie.dev/changelog</loc>' '<loc>https://stoots.stuxie.dev/sitemap</loc>' '<loc>https://stoots.stuxie.dev/legal</loc>' '<loc>https://stoots.stuxie.dev/legal/privacy</loc>' '<loc>https://stoots.stuxie.dev/legal/terms</loc>' '<loc>https://stoots.stuxie.dev/legal/cookies</loc>' '<loc>https://stoots.stuxie.dev/legal/imprint</loc>' '<loc>https://stoots.stuxie.dev/legal/disclaimer</loc>' '<loc>https://stoots.stuxie.dev/legal/opt-out</loc>' '!<html'
+expect /roadmap 200 '<h1>Roadmap</h1>' 'href="/roadmap"' 'ROADMAP.md' '!Leo'"'"'s own tasks'
+expect / 200 'class="beta-tag"' 'id="get-involved"' 'mailto:hello@stuxie.dev' '/security/advisories/new'
+expect /sitemap 200 '<h1>Sitemap</h1>' 'legal-grid' 'href="/"' 'href="/changelog"' 'href="/roadmap"' 'href="/legal"' 'href="/legal/privacy"' 'href="/legal/terms"' 'href="/legal/cookies"' 'href="/legal/imprint"' 'href="/legal/disclaimer"' 'href="/legal/opt-out"' 'href="/sitemap.xml"'
+expect /sitemap.xml 200 '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' '<loc>https://stoots.stuxie.dev/</loc>' '<loc>https://stoots.stuxie.dev/changelog</loc>' '<loc>https://stoots.stuxie.dev/roadmap</loc>' '<loc>https://stoots.stuxie.dev/sitemap</loc>' '<loc>https://stoots.stuxie.dev/legal</loc>' '<loc>https://stoots.stuxie.dev/legal/privacy</loc>' '<loc>https://stoots.stuxie.dev/legal/terms</loc>' '<loc>https://stoots.stuxie.dev/legal/cookies</loc>' '<loc>https://stoots.stuxie.dev/legal/imprint</loc>' '<loc>https://stoots.stuxie.dev/legal/disclaimer</loc>' '<loc>https://stoots.stuxie.dev/legal/opt-out</loc>' '!<html'
 expect_header /sitemap.xml 'Content-Type: application/xml'
 # The page list and the XML come from the same site_pages(), so they list the same number of pages.
 HUMAN="$(curl -s "http://127.0.0.1:$PORT/sitemap" | grep -o '<div class="legal-grid">.*' | grep -o '<a href="/[^"]*"><strong>' | wc -l)"
@@ -170,7 +172,7 @@ expect /sitemap.xml 200 '<urlset'
 expect /robots.txt 200 'Sitemap: https://stoots.stuxie.dev/sitemap.xml'
 expect /api/health 200 '"mode":"coming-soon"'
 for c in "$ROOT/deploy/live.config.php" "$ROOT/deploy/staging.config.php"; do
-    if grep -qF "define('COMING_SOON_MODE', true);" "$c"; then PASS=$((PASS + 1)); echo "ok   - ${c##*/} launches in coming soon mode"; else FAIL=$((FAIL + 1)); echo "FAIL - ${c##*/} should launch in coming soon mode"; fi
+    if grep -qF "define('COMING_SOON_MODE', false);" "$c"; then PASS=$((PASS + 1)); echo "ok   - ${c##*/} launches the real site"; else FAIL=$((FAIL + 1)); echo "FAIL - ${c##*/} should launch the real site (the site is out of coming soon)"; fi
 done
 
 echo "# Maintenance mode (wins over coming soon)"

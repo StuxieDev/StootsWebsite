@@ -11,11 +11,11 @@
 
 define('SITE_URL', '__SITE_URL__');
 
-// Staging is for checking the site before it goes live: search engines are kept out. Like live, it starts in coming
-// soon mode; DEBUG_MODE is on, so ?debug shows the real site (add &preview=soon or &preview=maintenance for the
+// Staging is for checking the site before it goes live: search engines are kept out. Like live, it shows the real
+// site; DEBUG_MODE is on, so ?debug works (add &preview=soon or &preview=maintenance to see the
 // holding pages).
 define('SITE_ENV', 'staging');
-define('COMING_SOON_MODE', true);
+define('COMING_SOON_MODE', false);
 define('MAINTENANCE_MODE', false);
 define('DEBUG_MODE', true);
 
