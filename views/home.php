@@ -62,6 +62,7 @@ $body = '<section class="hero">'
     . $feature('Safety and security', 'Strict post privacy and blocking, HTTP signatures on everything, built-in HTTPS with Let’s Encrypt, two-factor sign-in, blocklists and allowlists with subscribable domain lists, and optional OpenID Connect sign-in.')
     . $feature('One image, two architectures', 'One container image, <code>' . e($s['image']) . '</code>, for amd64 and arm64, plus binary archives for Linux and FreeBSD on every <a href="' . e($s['releases_url']) . '" rel="noopener">release</a>.')
     . $feature('Rich posts, RSS and themes', 'Write in Markdown, with quotes, code blocks, lists and links. Opt in to an RSS feed of your public posts, and pick a profile theme or write your own CSS.')
+    . $feature('Search that finds things', 'Full-text search on both SQLite and Postgres, so looking up posts, accounts and hashtags is quick and matches the words you typed, not just exact text.')
     . $feature('Backend-first', 'Stoots serves profile and post pages, a settings panel and a well-documented API, and you post from whichever client you like.')
     . '</div></section>'
 
