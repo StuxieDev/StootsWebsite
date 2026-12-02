@@ -5,6 +5,18 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.1.2 — 2026-12-02
+
+### Changed
+
+- The live site deploys to the `stoots` folder (staging stays in `stoots-staging`), and the README says where both live
+
+## v0.1.1 — 2026-12-02
+
+### Changed
+
+- The Docker Compose example and setup notes use Stoots 0.2's `STOOTS_` settings, and say GoToSocial's `GTS_` names still work
+
 ## v0.1.0 — 2026-12-02
 
 The first release of the Stoots website, launching in coming soon mode.
