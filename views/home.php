@@ -90,7 +90,7 @@ $body = '<section class="hero">'
 
     . '<section class="card prose" id="get-involved">'
     . '<h2>Get involved</h2>'
-    . '<p><strong>Every feature request and bug report is welcome.</strong> Open an <a href="' . e($s['issues_url']) . '" rel="noopener">issue on GitHub</a> and tell us what you need or what went wrong.</p>'
+    . '<p><strong>Every feature request and bug report is welcome.</strong> Open an <a href="' . e($s['issues_url']) . '" rel="noopener">issue on GitHub</a> and tell us what you need or what went wrong. We work through security problems first, then bug reports by how serious they are, then feature requests.</p>'
     . '<p><strong>Talk to us before you open a pull request.</strong> Start with an issue, so we can agree on the change together before you put work into it.</p>'
     . '<p><strong>Using AI is fine, if you understand the result.</strong> You can use AI to help you write code, and to find bugs or security problems. But you must be able to read, understand and review your code and pull request yourself, as a person. We know some people use AI as an accessibility tool, and you’re very welcome here. Pull requests from people using AI without understanding what it produced won’t be accepted.</p>'
     . '<p><strong>Found a security problem? Tell us privately first.</strong> Please don’t open a pull request or discuss it publicly. Email <a href="mailto:hello@stuxie.dev">hello@stuxie.dev</a> or use GitHub’s <a href="' . e($s['github_url']) . '/security/advisories/new" rel="noopener">private vulnerability reporting</a>. Security issues are our highest priority.</p>'

@@ -5,6 +5,13 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.1 — 2026-12-02
+
+### Changed
+
+- The Get involved section says the order we work in: security problems first, then bug reports by severity, then feature requests
+- Apostrophes and dashes are written as characters in the code, not HTML entities
+
 ## v0.2.0 — 2026-12-02
 
 ### Added
