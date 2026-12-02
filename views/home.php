@@ -86,6 +86,7 @@ $body = '<section class="hero">'
     . '<section class="card prose" id="servers">'
     . '<h2>Servers running Stoots</h2>'
     . '<ul>' . $servers . '</ul>'
+    . '<p>Running a Stoots server of your own and want it listed here? Email <a href="mailto:hello@stuxie.dev">hello@stuxie.dev</a> with its address and a little about it, and we may add it.</p>'
     . '</section>'
 
     . '<section class="card prose" id="get-involved">'
