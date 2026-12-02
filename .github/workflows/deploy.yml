@@ -3,7 +3,7 @@ name: Deploy
 # Branches and where they go:
 #   test     work in progress: CI only, nothing is deployed
 #   staging  deployed to the staging site (its address is the STAGING_URL secret, never written in this repository)
-#   main     deployed to the live site, https://stoots.stuxie.dev (folder stoots.stuxie.dev)
+#   main     deployed to the live site, https://stoots.stuxie.dev (folder ~/stoots)
 # Work happens on test, is merged into staging to try it out, then staging is merged into main to go live.
 # Each deploy checks the site still works first, runs scripts/deploy.sh over SSH to Stuxedo, then checks the site
 # answers. It can also be run by hand from the Actions tab (with an optional dry run).
@@ -16,7 +16,7 @@ name: Deploy
 #   DEPLOY_KNOWN_HOSTS   the host's key line(s): ssh-keyscan -p 22 <DEPLOY_HOST>
 #   STAGING_URL          the staging site's address (https://...), for its config.php and the health check
 #   DEPLOY_PORT          optional, default 22
-#   STAGING_PATH         optional: the staging site's folder on the server, default stoots-staging
+#   STAGING_PATH         optional: the staging site's folder on the server, default stoots-staging (~/stoots-staging)
 # The first deploy to each site creates its config.php from deploy/<site>.config.php (staging's with STAGING_URL
 # filled in); after that it's the server's own.
 on:
@@ -105,7 +105,7 @@ jobs:
           DEPLOY_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: |
           if [ "$SITE" = live ]; then
-            export DEPLOY_PATH="stoots.stuxie.dev"
+            export DEPLOY_PATH="stoots"
           else
             export DEPLOY_PATH="${STAGING_PATH:-stoots-staging}" DEPLOY_SITE_URL="$STAGING_URL"
           fi

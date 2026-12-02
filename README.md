@@ -97,6 +97,8 @@ Stuxedo. Deploys need these repository secrets; until they're set, the deploy st
 | `DEPLOY_PORT` | Optional, default 22 |
 | `STAGING_PATH` | Optional: the staging site's folder on the server, default `stoots-staging` |
 
+Both sites live in StuxieDev's Stuxedo Web account: live in `~/stoots`, staging in `~/stoots-staging`, each with its `public/` folder as the domain's document root. The secrets are set per GitHub environment (`live`, `staging`).
+
 The first deploy to each site creates its `config.php` from `deploy/<site>.config.php`; after that the server's own
 `config.php` is never overwritten. Both start in coming soon mode: set `COMING_SOON_MODE` to `false` in the server's
 `config.php` to launch.
