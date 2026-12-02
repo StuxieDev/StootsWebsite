@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    # Production runs PHP 8.3. The code also avoids PHP 8-only syntax, so it runs on 7.4 locally too.
+    name: Lint & pages (PHP 8.3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: PHP version
+        run: php -v | head -1
+      - name: Lint PHP files (php -l)
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Changelog renderer
+        run: php tests/changelog.php
+      - name: Request every page
+        run: bash tests/pages.sh
+
+  repo:
+    name: Version & scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Version and changelog
+        run: bash tests/version.sh
+      - name: config.php is never committed
+        run: |
+          if git ls-files --error-unmatch config.php >/dev/null 2>&1; then
+            echo "config.php is committed: it holds the server's own settings. git rm --cached config.php"; exit 1
+          fi

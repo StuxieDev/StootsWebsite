@@ -1,0 +1,129 @@
+name: Deploy
+
+# Branches and where they go:
+#   test     work in progress: CI only, nothing is deployed
+#   staging  deployed to the staging site (its address is the STAGING_URL secret, never written in this repository)
+#   main     deployed to the live site, https://stoots.stuxie.dev (folder stoots.stuxie.dev)
+# Work happens on test, is merged into staging to try it out, then staging is merged into main to go live.
+# Each deploy checks the site still works first, runs scripts/deploy.sh over SSH to Stuxedo, then checks the site
+# answers. It can also be run by hand from the Actions tab (with an optional dry run).
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions); until they're set, the deploy step
+# skips itself with a note instead of failing:
+#   DEPLOY_HOST          the SSH host
+#   DEPLOY_USER          the SSH username
+#   DEPLOY_SSH_KEY       a private key whose public key is allowed on the host
+#   DEPLOY_KNOWN_HOSTS   the host's key line(s): ssh-keyscan -p 22 <DEPLOY_HOST>
+#   STAGING_URL          the staging site's address (https://...), for its config.php and the health check
+#   DEPLOY_PORT          optional, default 22
+#   STAGING_PATH         optional: the staging site's folder on the server, default stoots-staging
+# The first deploy to each site creates its config.php from deploy/<site>.config.php (staging's with STAGING_URL
+# filled in); after that it's the server's own.
+on:
+  push:
+    branches: [staging, main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list what would change, change nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check (PHP 8.3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Lint PHP
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Changelog renderer
+        run: php tests/changelog.php
+      - name: Every page
+        run: bash tests/pages.sh
+
+  deploy:
+    needs: check
+    if: ${{ github.ref_name == 'staging' || github.ref_name == 'main' }}
+    name: Deploy (${{ github.ref_name == 'main' && 'live' || 'staging' }})
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.ref_name == 'main' && 'live' || 'staging' }}
+    env:
+      SITE: ${{ github.ref_name == 'main' && 'live' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the deploy settings
+        id: settings
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          missing=""
+          needed="DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS"
+          [ "$SITE" = staging ] && needed="$needed STAGING_URL"
+          for v in $needed; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice title=Deploy skipped::Add these repository secrets to deploy:$missing (see the README's Branches and deploying section)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up SSH
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 "$RUNNER_TEMP/ssh"
+          ( umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/ssh/id_deploy" )
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/ssh/known_hosts"
+      - name: Deploy
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+          STAGING_PATH: ${{ secrets.STAGING_PATH }}
+          DEPLOY_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          if [ "$SITE" = live ]; then
+            export DEPLOY_PATH="stoots.stuxie.dev"
+          else
+            export DEPLOY_PATH="${STAGING_PATH:-stoots-staging}" DEPLOY_SITE_URL="$STAGING_URL"
+          fi
+          export DEPLOY_CONFIG="deploy/$SITE.config.php"
+          export DEPLOY_KEY="$RUNNER_TEMP/ssh/id_deploy" DEPLOY_KNOWN_HOSTS_FILE="$RUNNER_TEMP/ssh/known_hosts"
+          for i in 1 2 3; do
+            bash scripts/deploy.sh && exit 0
+            echo "Attempt $i failed; retrying in $((i * 10))s."
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Check the site answers
+        if: steps.settings.outputs.ready == 'true' && inputs.dry_run != true
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          if [ "$SITE" = live ]; then url="https://stoots.stuxie.dev"; else url="${STAGING_URL%/}"; fi
+          curl -fsS "$url/api/health"
+      - name: Remove the SSH key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/ssh"

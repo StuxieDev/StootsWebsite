@@ -1,0 +1,28 @@
+# Changelog
+
+Every release of the Stoots website, newest first. Each release's sections are always in the order Added, Changed,
+Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Semantic Versioning](https://semver.org) on
+`0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
+date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
+
+## v0.1.0 — 2026-12-02
+
+The first release of the Stoots website, launching in coming soon mode.
+
+### Added
+
+- The home page: what Stoots is, its features (webfinger aliases for vanity handles, Mastodon app support, post
+  privacy, a light footprint, safety and security, one container image for amd64 and arm64, binaries for Linux and
+  FreeBSD), a Docker Compose example to get started, moving from GoToSocial, the servers running Stoots, and links to
+  the docs, GitHub and releases.
+- A coming soon page with the logo, the tagline and links to GitHub and the docs, plus maintenance mode (HTTP 503 with
+  `Retry-After`, or a `maintenance.flag` file), `?debug` and `?preview=`, and `/api/health` for status monitors.
+- Boring Legal Stuff at `/legal`, with a Privacy Policy, Terms and Ethics, Cookies Policy, Imprint, Disclaimer and
+  Opt-Out Preferences. The site sets no cookies and has no tracking, analytics or scripts.
+- A sitemap for people at `/sitemap` and for search engines at `/sitemap.xml`, both from one page list, and a
+  `robots.txt` that lists the sitemap on the live site only. Every copy but live sends `noindex, nofollow`.
+- This changelog at `/changelog`, with its sections badged and sorted into the house order.
+- The Stoots logo as the favicon, a full icon set and web app manifest built by `scripts/make-icons.php`, and a share
+  image for links.
+- Local dev servers (`dev-server.sh` and `dev-server.bat`, with `--no-dev-mode`, `--no-coming-soon`,
+  `--no-maintenance` and `--lan`), commit scripts for releases, tests, CI, and deploys to staging and live over SSH.

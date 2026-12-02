@@ -1,0 +1,10 @@
+# Uploaded by scripts/deploy.sh as .htaccess in the site's folder on the server (the one that holds public/ and
+# views/). Only used when the domain's document root is that folder rather than its public/: it sends every request
+# into public/, so the site works the same, and nothing outside public/ (views/, config.php...) can ever be fetched.
+# With the document root set to public/ (the better setup), this file is never read.
+RewriteEngine On
+Options -Indexes
+
+# Already inside public/: stop here, and let public/.htaccess route it.
+RewriteRule ^public/ - [L]
+RewriteRule ^(.*)$ public/$1 [L]

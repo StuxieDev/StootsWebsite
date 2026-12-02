@@ -1,0 +1,8 @@
+# The server's own settings (copied from config.example.php); never committed.
+config.php
+# Maintenance switch: while this file exists beside config.php, every page answers 503 (see config.example.php).
+maintenance.flag
+# Written by dev-server.sh/.bat on every run.
+public/.dev-router.php
+.DS_Store
+Thumbs.db
