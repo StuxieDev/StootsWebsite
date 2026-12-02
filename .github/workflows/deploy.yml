@@ -123,7 +123,14 @@ jobs:
           STAGING_URL: ${{ secrets.STAGING_URL }}
         run: |
           if [ "$SITE" = live ]; then url="https://stoots.stuxie.dev"; else url="${STAGING_URL%/}"; fi
-          curl -fsS "$url/api/health"
+          # A firewall or CDN in front of the site sometimes turns away the first request from a CI runner (HTTP 403),
+          # so try a few times before calling the deploy broken.
+          for i in 1 2 3; do
+            curl -fsS -A "StootsWebsite-deploy-check (GitHub Actions)" "$url/api/health" && exit 0
+            echo "Health check attempt $i failed; trying again in 15s."
+            sleep 15
+          done
+          exit 1
       - name: Remove the SSH key
         if: always()
         run: rm -rf "$RUNNER_TEMP/ssh"
