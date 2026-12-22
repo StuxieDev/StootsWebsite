@@ -35,7 +35,7 @@ function render_prose_page(string $path, string $heading, string $lead, string $
 }
 
 /** When the legal pages were last changed. Bump it whenever their words change, and say so in the changelog. */
-const LEGAL_UPDATED = '2 December 2026';
+const LEGAL_UPDATED = '22 December 2026';
 
 /** A legal sub-page. */
 function render_legal_page(string $slug, string $bodyHtml): void

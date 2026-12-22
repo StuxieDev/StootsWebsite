@@ -21,6 +21,9 @@ function site(): array
             'releases_url' => 'https://github.com/StuxieDev/Stoots/releases',
             'roadmap_url' => 'https://github.com/StuxieDev/Stoots/blob/main/ROADMAP.md',
             'issues_url' => 'https://github.com/StuxieDev/Stoots/issues',
+            // The projects Stoots comes from, credited on the home page.
+            'gotosocial_url' => 'https://gotosocial.org',
+            'phanpy_url' => 'https://github.com/cheeaun/phanpy',
             'license_url' => 'https://github.com/StuxieDev/Stoots/blob/main/LICENSE',
             'image' => 'ghcr.io/stuxiedev/stoots',
             // Servers running Stoots, shown on the home page.
