@@ -37,7 +37,9 @@ public: don't put it in code, docs, tests or commit messages. `tests/pages.sh` c
   "© <year> StuxieDev" in the footer. Contact: hello@stuxie.dev.
 - **Facts only.** Everything the site says about Stoots comes from the Stoots repository (README, ROADMAP, CHANGELOG
   and the docs). Planned things are said to be planned.
-- **GoToSocial** is credited plainly: Stoots is based on it, under the AGPL 3.0 or later. Nothing more.
+- **GoToSocial and Phanpy** are credited plainly: Stoots is a hard fork ("spite fork") of GoToSocial, under the AGPL 3.0
+  or later, and bundles Phanpy (said to be planned until a release includes it). All original work belongs to their
+  developers, and Stoots will move away from both codebases over time. No digs at either project.
 - **Stoots' colours**: pink `#e22c5b` to blue `#123791`. They're tokens at the top of `site.css`.
 - **Light and dark**, and every page works at phone width with no sideways scrolling.
 - The host is only ever called **Stuxedo**.

@@ -19,7 +19,7 @@ render_legal_page('imprint', <<<HTML
 <p>&copy; {$year} StuxieDev. The Stoots name and logo are &copy; StuxieDev and aren't covered by the software's licence. Please don't use them for other projects without permission.</p>
 
 <h2>The software</h2>
-<p>Stoots is free software under the <a href="{$license}" rel="noopener">GNU Affero General Public License v3.0 or later</a>. It is based on GoToSocial, whose code is also under the AGPL 3.0 or later; each source file keeps its own copyright notice. The source is at <a href="{$github}" rel="noopener">github.com/StuxieDev/Stoots</a>.</p>
+<p>Stoots is free software under the <a href="{$license}" rel="noopener">GNU Affero General Public License v3.0 or later</a>. It is based on GoToSocial, whose code is also under the AGPL 3.0 or later; each source file keeps its own copyright notice. Phanpy, the web app being bundled in, belongs to its own developers. The source is at <a href="{$github}" rel="noopener">github.com/StuxieDev/Stoots</a>.</p>
 
 <h2>Hosting</h2>
 <p>This site is hosted by Stuxedo.</p>

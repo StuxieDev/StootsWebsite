@@ -51,7 +51,15 @@ $body = '<section class="hero">'
     . '<h2>What is Stoots?</h2>'
     . '<p>Stoots is an <a href="https://activitypub.rocks/" rel="noopener">ActivityPub</a> social network server, written in Go and made by <a href="' . e($s['brand_url']) . '" rel="noopener">StuxieDev</a>. If you’ve used something like Twitter or Tumblr, it will feel familiar: you follow people, post things people can favourite, reply to and boost, and read a timeline of posts from people you follow.</p>'
     . '<p><strong>No recommendation algorithms, and no collecting data about you.</strong> Your timeline is in order: whatever’s at the top has just been posted. Stoots is built for many small, friendly servers where people feel at home, rather than a few huge ones.</p>'
-    . '<p>Stoots is a hard fork of GoToSocial, free software under the GNU AGPL 3.0 or later.</p>'
+    . '<p>Stoots is a <a href="#origins">hard fork of GoToSocial</a>, free software under the GNU AGPL 3.0 or later.</p>'
+    . '</section>'
+
+    . '<section class="card prose" id="origins">'
+    . '<h2>Where Stoots comes from</h2>'
+    . '<p>Stoots is a <strong>hard fork of <a href="' . e($s['gotosocial_url']) . '" rel="noopener">GoToSocial</a></strong>, also referred to as a “spite fork”: it started from GoToSocial’s code and is now developed separately, in its own direction.</p>'
+    . '<p><a href="' . e($s['phanpy_url']) . '" rel="noopener">Phanpy</a> is being bundled in as Stoots’ web app, so you can read and post from your own server without installing anything else. It isn’t in a release yet; until it is, use Phanpy or any other app separately.</p>'
+    . '<p><strong>All original work belongs to the GoToSocial and Phanpy developers.</strong> They wrote it, they keep the copyright in it, and their notices and licences stay with their code. StuxieDev only claims the changes and additions made for Stoots.</p>'
+    . '<p>Over time, Stoots will pivot away from both codebases and replace the inherited code with its own, area by area. The <a href="/roadmap">roadmap</a> tracks that work. Stoots isn’t run or endorsed by either project, so please bring Stoots problems <a href="' . e($s['issues_url']) . '" rel="noopener">to us</a>, not to them.</p>'
     . '</section>'
 
     . '<section id="features"><h2 class="section-title">Features</h2><div class="features">'
@@ -63,7 +71,7 @@ $body = '<section class="hero">'
     . $feature('One image, two architectures', 'One container image, <code>' . e($s['image']) . '</code>, for amd64 and arm64, plus binary archives for Linux and FreeBSD on every <a href="' . e($s['releases_url']) . '" rel="noopener">release</a>.')
     . $feature('Rich posts, RSS and themes', 'Write in Markdown, with quotes, code blocks, lists and links. Opt in to an RSS feed of your public posts, and pick a profile theme or write your own CSS.')
     . $feature('Search that finds things', 'Full-text search on both SQLite and Postgres, so looking up posts, accounts and hashtags is quick and matches the words you typed, not just exact text.')
-    . $feature('Backend-first', 'Stoots serves profile and post pages, a settings panel and a well-documented API, and you post from whichever client you like.')
+    . $feature('Backend-first', 'Stoots serves profile and post pages, a settings panel and a well-documented API, and you post from whichever client you like. <a href="#origins">Phanpy is on its way</a> as a built-in web app.')
     . '</div></section>'
 
     . '<section class="card prose" id="get-started">'

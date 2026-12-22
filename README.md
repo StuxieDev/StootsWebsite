@@ -8,11 +8,12 @@
 
 The source for [stoots.stuxie.dev](https://stoots.stuxie.dev), the website of
 [Stoots](https://github.com/StuxieDev/Stoots): StuxieDev's own fediverse (ActivityPub) server software, a hard fork of
-GoToSocial. The site says what Stoots is and does, shows how to get started or move a GoToSocial server over, and
+GoToSocial (also referred to as a "spite fork"), with Phanpy being bundled in as its web app. All original work belongs
+to the GoToSocial and Phanpy developers; over time Stoots will move away from both codebases. The site says what Stoots is and does, shows how to get started or move a GoToSocial server over, and
 links to the [docs](https://docs.stoots.stuxie.dev), the [source](https://github.com/StuxieDev/Stoots) and the
 [releases](https://github.com/StuxieDev/Stoots/releases).
 
-- A home page with Stoots' features, a Docker Compose example, moving from GoToSocial, and the servers running it
+- A home page with where Stoots comes from, its features, a Docker Compose example, moving from GoToSocial, and the servers running it
 - A **roadmap** page at `/roadmap`, read from Stoots' own `ROADMAP.md` (refreshed hourly), so it never drifts
 - A **Beta** tag beside the name on every page while Stoots is in beta (`BETA_MODE`)
 - A **coming soon** holding page (logo, tagline, links to GitHub and the docs) for when `COMING_SOON_MODE` is on
