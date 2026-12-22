@@ -5,6 +5,16 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.5 — 2026-12-22
+
+### Added
+
+- A "Where Stoots comes from" section on the home page: Stoots is a hard fork (or "spite fork") of GoToSocial, Phanpy is being bundled in as its web app, all original work belongs to the GoToSocial and Phanpy developers, and Stoots will move away from both codebases over time
+
+### Changed
+
+- The disclaimer and imprint credit Phanpy as well as GoToSocial
+
 ## v0.2.4 — 2026-12-02
 
 ### Added

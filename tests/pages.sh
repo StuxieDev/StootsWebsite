@@ -102,6 +102,8 @@ expect /legal 200 'Boring Legal Stuff' 'Privacy Policy' 'Terms and Ethics' 'Cook
 for page in privacy terms cookies imprint disclaimer opt-out; do expect "/legal/$page" 200 'Boring Legal Stuff' 'Last updated:' 'hello@stuxie.dev'; done
 for p in $PAGES /no-such-page; do expect "$p" "$(case $p in /no-such-page) echo 404;; *) echo 200;; esac)" "${FOOTER[@]}" 'href="/legal">Boring Legal Stuff</a></nav>'; done
 expect /legal/imprint 200 'StuxieDev' 'GNU Affero General Public License v3.0 or later' 'based on GoToSocial' 'Stuxedo' "&copy; $YEAR StuxieDev"
+expect / 200 'id="origins"' 'spite fork' 'All original work belongs to the GoToSocial and Phanpy developers' 'pivot away from both codebases' 'href="https://gotosocial.org"' 'href="https://github.com/cheeaun/phanpy"'
+expect /legal/disclaimer 200 'All original work belongs to the GoToSocial and Phanpy developers'
 expect /legal/cookies 200 'sets no cookies'
 expect /legal/terms 200 'England and Wales'
 expect /legal/privacy 200 'ico.org.uk' 'Stuxedo'

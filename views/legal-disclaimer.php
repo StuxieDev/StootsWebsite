@@ -15,8 +15,8 @@ render_legal_page('disclaimer', <<<HTML
 <h2>Other servers and sites</h2>
 <p>Servers that run Stoots, including the ones listed on the home page, are run by their own admins under their own rules. This site links to GitHub, the Stoots docs and other sites, which are run under their own terms and privacy policies.</p>
 
-<h2>Based on GoToSocial</h2>
-<p>Stoots is a hard fork of GoToSocial. It is made by StuxieDev, and isn't run or endorsed by the GoToSocial project.</p>
+<h2>GoToSocial and Phanpy</h2>
+<p>Stoots is a hard fork of GoToSocial, and Phanpy is being bundled in as its web app. All original work belongs to the GoToSocial and Phanpy developers. Stoots is made by StuxieDev, and isn't run or endorsed by either project.</p>
 
 <h2>Availability</h2>
 <p>We try to keep this site running and accurate but don't promise it will always be available, and it may change. The <a href="{$docs}" rel="noopener">docs</a> are the full reference for Stoots.</p>
