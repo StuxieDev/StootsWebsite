@@ -16,7 +16,7 @@ network (it prints the addresses).
 
 ## Branches and going live
 
-- **`main` is what's live**, on [stoots.stuxie.dev](https://stoots.stuxie.dev). Nothing is pushed to it directly: it
+- **`main` is what's live**, on [stoots.org](https://stoots.org). Nothing is pushed to it directly: it
   only changes when a pull request from `staging` is merged.
 - **`staging` is the last check before live**, on the staging site. It only changes when a pull request from `test`
   is merged.

@@ -13,7 +13,7 @@ require_once is_file(SITE_ROOT . '/config.php') ? SITE_ROOT . '/config.php' : SI
 
 // Defaults for settings an older config.php might not have yet (the same as config.example.php's).
 foreach ([
-    'SITE_URL' => 'https://stoots.stuxie.dev',
+    'SITE_URL' => 'https://stoots.org',
     'SITE_ALT_URLS' => [],
     'MAINTENANCE_MODE' => false,
     'MAINTENANCE_RETRY_AFTER' => 3600,
@@ -93,7 +93,7 @@ function site_gate(): ?string
     return COMING_SOON_MODE ? 'soon' : null;
 }
 
-/** The main host, from SITE_URL: stoots.stuxie.dev. */
+/** The main host, from SITE_URL: stoots.org. */
 function site_main_host(): string
 {
     return strtolower((string) parse_url(SITE_URL, PHP_URL_HOST));

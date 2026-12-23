@@ -14,9 +14,9 @@ function site(): array
             'description' => 'Stoots is a fast, light, safety-focused fediverse (ActivityPub) server from StuxieDev. Run your own corner of the fediverse on a small server.',
             'brand' => 'StuxieDev',
             'brand_url' => 'https://stuxie.dev',
-            'docs_url' => 'https://docs.stoots.stuxie.dev',
-            'migrating_url' => 'https://docs.stoots.stuxie.dev/getting_started/migrating/',
-            'install_url' => 'https://docs.stoots.stuxie.dev/getting_started/installation/',
+            'docs_url' => 'https://docs.stoots.org',
+            'migrating_url' => 'https://docs.stoots.org/getting_started/migrating/',
+            'install_url' => 'https://docs.stoots.org/getting_started/installation/',
             'github_url' => 'https://github.com/StuxieDev/Stoots',
             'releases_url' => 'https://github.com/StuxieDev/Stoots/releases',
             'roadmap_url' => 'https://github.com/StuxieDev/Stoots/blob/main/ROADMAP.md',
@@ -28,9 +28,11 @@ function site(): array
             'image' => 'ghcr.io/stuxiedev/stoots',
             // Servers running Stoots, shown on the home page.
             'servers' => ['social.stuxie.dev', 'social.ridgwell.family'],
-            'domain' => 'stoots.stuxie.dev',
+            'domain' => 'stoots.org',
+            // Where the site used to live. Requests to these (and their www.) are sent to the same page on SITE_URL.
+            'old_domains' => ['stoots.stuxie.dev'],
             // The live site's address, for the staging banner's link (each copy's own address is SITE_URL).
-            'live_url' => 'https://stoots.stuxie.dev',
+            'live_url' => 'https://stoots.org',
             'email' => 'hello@stuxie.dev',
         ];
     }

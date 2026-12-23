@@ -1,11 +1,11 @@
 <?php
 /**
- * The live site's settings (stoots.stuxie.dev, the folder ~/stoots.stuxie.dev). scripts/deploy.sh uploads this as
+ * The live site's settings (stoots.org, the folder ~/stoots.org). scripts/deploy.sh uploads this as
  * config.php only when the server doesn't have one yet; after that, the server's config.php is its own and is never
  * overwritten, so edit it there. Anything left out gets config.example.php's default.
  */
 
-define('SITE_URL', 'https://stoots.stuxie.dev');
+define('SITE_URL', 'https://stoots.org');
 
 // The site launches in coming soon mode (the legal pages, changelog and sitemap stay readable). Set this to false in
 // the server's config.php to launch it.
