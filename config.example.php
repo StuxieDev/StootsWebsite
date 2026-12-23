@@ -22,6 +22,14 @@ if (!defined('SITE_ALT_URLS')) {
     define('SITE_ALT_URLS', []);
 }
 
+// This copy's own old addresses, if any (e.g. ['old-staging.example.com']): a request that arrives on one is sent,
+// as a permanent redirect, to the same page and query on SITE_URL. For addresses that shouldn't be named in this
+// public repository, like an old staging address; the public site's old addresses are built in (views/site.php).
+// Point the old address at this copy's public/ folder at the web host.
+if (!defined('SITE_OLD_HOSTS')) {
+    define('SITE_OLD_HOSTS', []);
+}
+
 // Which copy this is: 'production' (the live site), 'staging' (the staging site) or 'local'. Every copy but production
 // sends noindex, nofollow on every response (header and meta tag), so it never shows up in search results, and its
 // robots.txt lists no sitemap. Local dev runs (dev-server.sh/.bat) count as 'local' unless this says otherwise.

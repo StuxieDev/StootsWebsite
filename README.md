@@ -75,6 +75,7 @@ On Windows, use `dev-server.bat`. In dev mode the real site always shows; add `?
 |---|---|---|
 | `SITE_URL` | `https://stoots.org` | Canonical links, Open Graph and the sitemap |
 | `SITE_ALT_URLS` | `[]` | Other addresses serving the same copy; visitors stay on the one they came in on |
+| `SITE_OLD_HOSTS` | `[]` | This copy's own old addresses (host names, kept out of the repo, e.g. an old staging address): each goes to the same page on `SITE_URL` with a permanent redirect |
 | `COMING_SOON_MODE` | `false` | Every address shows the coming soon page, apart from `/legal…`, `/changelog`, `/roadmap` and `/sitemap` |
 | `BETA_MODE` | `true` | Shows a "Beta" tag beside the name on every page. Set to `false` once Stoots leaves beta |
 | `MAINTENANCE_MODE` | `false` | Every address shows a "back soon" page with HTTP 503 and `Retry-After`. A `maintenance.flag` file beside `config.php` does the same |

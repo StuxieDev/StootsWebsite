@@ -25,6 +25,7 @@ if (getenv('TEST_DEV_MODE') === '1') { define('DEV_MODE', true); }
 foreach (['MAINTENANCE_MODE', 'COMING_SOON_MODE', 'DEBUG_MODE'] as \$c) { define(\$c, getenv('TEST_' . \$c) === '1'); }
 define('SITE_URL', (string) getenv('TEST_SITE_URL') !== '' ? (string) getenv('TEST_SITE_URL') : 'https://stoots.org');
 define('SITE_ALT_URLS', ['https://alt.stoots.example']);
+define('SITE_OLD_HOSTS', ['Old-Copy.stoots.example']);
 define('SITE_ENV', (string) getenv('TEST_ENV') !== '' ? (string) getenv('TEST_ENV') : 'production');
 \$path = parse_url(\$_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (\$path !== '/' && is_file('$PHP_ROOT/public' . \$path)) { if (substr(\$path, -12) === '.webmanifest') { header('Content-Type: application/manifest+json'); readfile('$PHP_ROOT/public' . \$path); return true; } return false; }
@@ -148,6 +149,8 @@ expect_header -H stoots.stuxie.dev / 'Location: https://stoots.org/'
 # The old docs address, pointed at this site by the web host, goes to the same page on docs.stoots.org.
 expect_header -H docs.stoots.stuxie.dev /getting_started/migrating/ 'Location: https://docs.stoots.org/getting_started/migrating/'
 expect_header -H docs.stoots.stuxie.dev / 'Location: https://docs.stoots.org/'
+# A copy's own old address (SITE_OLD_HOSTS in config.php) goes to the same page on its SITE_URL.
+expect_header -H old-copy.stoots.example '/legal?x=1' 'Location: https://stoots.org/legal?x=1'
 # Stoots' colours and the house changelog badges.
 expect /static/css/site.css 200 '#e22c5b' '#123791' 'prefers-color-scheme: dark' 'prefers-reduced-motion' '.prose h3 .cl-badge.cl-added { background: #2ecc71; }' '.prose h3 .cl-badge.cl-changed { background: #3ba7ff; }' '.prose h3 .cl-badge.cl-fixed { background: #ffa64d; }' '.prose h3 .cl-badge.cl-removed { background: #ff4d4d; }' '.prose h3 .cl-badge.cl-security { background: #b06bff; }' '.prose h3 .cl-badge.cl-deprecated { background: #8a8a94; }' '!@font-face'
 for f in favicon.svg favicon.ico apple-touch-icon.png site.webmanifest static/img/icon-32.png static/img/icon-192.png static/img/icon-512.png static/img/icon-maskable-512.png static/img/logo.svg static/img/logo.png static/img/og.png; do

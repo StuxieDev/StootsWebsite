@@ -11,6 +11,10 @@ $path = site_request_path();
 
 // The old addresses (site()['old_hosts']): the same page on the new one. An empty target means SITE_URL.
 $oldHosts = site()['old_hosts'];
+// This copy's own old addresses (SITE_OLD_HOSTS in config.php) go to the same page on SITE_URL.
+foreach ((array) SITE_OLD_HOSTS as $oldHost) {
+    $oldHosts[strtolower((string) $oldHost)] = '';
+}
 $requestHost = site_request_host();
 if (isset($oldHosts[$requestHost])) {
     $target = $oldHosts[$requestHost] !== '' ? $oldHosts[$requestHost] : SITE_URL;

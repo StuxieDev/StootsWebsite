@@ -5,6 +5,12 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.9 — 2026-12-23
+
+### Added
+
+- A `SITE_OLD_HOSTS` setting in config.php: a copy's own old addresses, sent to the same page on its `SITE_URL`. For old addresses that aren't named in the repository, like the old staging address
+
 ## v0.2.8 — 2026-12-23
 
 ### Fixed
