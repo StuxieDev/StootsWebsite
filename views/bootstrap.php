@@ -15,6 +15,7 @@ require_once is_file(SITE_ROOT . '/config.php') ? SITE_ROOT . '/config.php' : SI
 foreach ([
     'SITE_URL' => 'https://stoots.org',
     'SITE_ALT_URLS' => [],
+    'SITE_OLD_HOSTS' => [],
     'MAINTENANCE_MODE' => false,
     'MAINTENANCE_RETRY_AFTER' => 3600,
     'COMING_SOON_MODE' => false,
