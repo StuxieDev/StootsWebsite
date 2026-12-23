@@ -23,7 +23,7 @@ cat > "$ROUTER" <<PHP
 <?php
 if (getenv('TEST_DEV_MODE') === '1') { define('DEV_MODE', true); }
 foreach (['MAINTENANCE_MODE', 'COMING_SOON_MODE', 'DEBUG_MODE'] as \$c) { define(\$c, getenv('TEST_' . \$c) === '1'); }
-define('SITE_URL', (string) getenv('TEST_SITE_URL') !== '' ? (string) getenv('TEST_SITE_URL') : 'https://stoots.stuxie.dev');
+define('SITE_URL', (string) getenv('TEST_SITE_URL') !== '' ? (string) getenv('TEST_SITE_URL') : 'https://stoots.org');
 define('SITE_ALT_URLS', ['https://alt.stoots.example']);
 define('SITE_ENV', (string) getenv('TEST_ENV') !== '' ? (string) getenv('TEST_ENV') : 'production');
 \$path = parse_url(\$_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -97,7 +97,7 @@ FOOTER=('href="/legal">Boring Legal Stuff</a><a href="/sitemap">Sitemap</a>' "&c
 
 echo "# Live (the default)"
 start 0 0 0 0
-expect / 200 '<title>Stoots</title>' "$HOME_TEXT" 'A fast, light, safety-focused fediverse server.' 'Features' 'Search that finds things' '@hello@stuxie.dev' 'ghcr.io/stuxiedev/stoots' 'amd64 and arm64' 'Linux and FreeBSD' 'Moving from GoToSocial' '/stoots/storage' 'docker compose up -d' 'Mastodon, Akkoma or Misskey' 'href="https://docs.stoots.stuxie.dev"' 'href="https://github.com/StuxieDev/Stoots"' 'href="https://github.com/StuxieDev/Stoots/releases"' 'href="https://social.stuxie.dev"' 'href="https://social.ridgwell.family"' "class=\"version\" href=\"https://stoots.stuxie.dev/changelog\" title=\"Changelog\">v$VERSION</a>" 'rel="canonical" href="https://stoots.stuxie.dev/"' 'og:image' '<html lang="en-GB">' '!dev-banner' '!noindex' 'img/logo.svg?v='
+expect / 200 '<title>Stoots</title>' "$HOME_TEXT" 'A fast, light, safety-focused fediverse server.' 'Features' 'Search that finds things' '@hello@stuxie.dev' 'ghcr.io/stuxiedev/stoots' 'amd64 and arm64' 'Linux and FreeBSD' 'Moving from GoToSocial' '/stoots/storage' 'docker compose up -d' 'Mastodon, Akkoma or Misskey' 'href="https://docs.stoots.org"' 'href="https://github.com/StuxieDev/Stoots"' 'href="https://github.com/StuxieDev/Stoots/releases"' 'href="https://social.stuxie.dev"' 'href="https://social.ridgwell.family"' "class=\"version\" href=\"https://stoots.org/changelog\" title=\"Changelog\">v$VERSION</a>" 'rel="canonical" href="https://stoots.org/"' 'og:image' '<html lang="en-GB">' '!dev-banner' '!noindex' 'img/logo.svg?v='
 expect /legal 200 'Boring Legal Stuff' 'Privacy Policy' 'Terms and Ethics' 'Cookies Policy' 'Imprint' 'Disclaimer' 'Opt-Out Preferences' 'href="/legal/privacy"' 'href="/legal/opt-out"'
 for page in privacy terms cookies imprint disclaimer opt-out; do expect "/legal/$page" 200 'Boring Legal Stuff' 'Last updated:' 'hello@stuxie.dev'; done
 for p in $PAGES /no-such-page; do expect "$p" "$(case $p in /no-such-page) echo 404;; *) echo 200;; esac)" "${FOOTER[@]}" 'href="/legal">Boring Legal Stuff</a></nav>'; done
@@ -112,13 +112,13 @@ expect /changelog 200 'cl-badge' "v$VERSION" 'cl-added'
 expect /roadmap 200 '<h1>Roadmap</h1>' 'href="/roadmap"' 'ROADMAP.md' '!Leo'"'"'s own tasks'
 expect / 200 'class="beta-tag"' 'id="get-involved"' 'mailto:hello@stuxie.dev' 'want it listed here?' '/security/advisories/new'
 expect /sitemap 200 '<h1>Sitemap</h1>' 'legal-grid' 'href="/"' 'href="/changelog"' 'href="/roadmap"' 'href="/legal"' 'href="/legal/privacy"' 'href="/legal/terms"' 'href="/legal/cookies"' 'href="/legal/imprint"' 'href="/legal/disclaimer"' 'href="/legal/opt-out"' 'href="/sitemap.xml"'
-expect /sitemap.xml 200 '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' '<loc>https://stoots.stuxie.dev/</loc>' '<loc>https://stoots.stuxie.dev/changelog</loc>' '<loc>https://stoots.stuxie.dev/roadmap</loc>' '<loc>https://stoots.stuxie.dev/sitemap</loc>' '<loc>https://stoots.stuxie.dev/legal</loc>' '<loc>https://stoots.stuxie.dev/legal/privacy</loc>' '<loc>https://stoots.stuxie.dev/legal/terms</loc>' '<loc>https://stoots.stuxie.dev/legal/cookies</loc>' '<loc>https://stoots.stuxie.dev/legal/imprint</loc>' '<loc>https://stoots.stuxie.dev/legal/disclaimer</loc>' '<loc>https://stoots.stuxie.dev/legal/opt-out</loc>' '!<html'
+expect /sitemap.xml 200 '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' '<loc>https://stoots.org/</loc>' '<loc>https://stoots.org/changelog</loc>' '<loc>https://stoots.org/roadmap</loc>' '<loc>https://stoots.org/sitemap</loc>' '<loc>https://stoots.org/legal</loc>' '<loc>https://stoots.org/legal/privacy</loc>' '<loc>https://stoots.org/legal/terms</loc>' '<loc>https://stoots.org/legal/cookies</loc>' '<loc>https://stoots.org/legal/imprint</loc>' '<loc>https://stoots.org/legal/disclaimer</loc>' '<loc>https://stoots.org/legal/opt-out</loc>' '!<html'
 expect_header /sitemap.xml 'Content-Type: application/xml'
 # The page list and the XML come from the same site_pages(), so they list the same number of pages.
 HUMAN="$(curl -s "http://127.0.0.1:$PORT/sitemap" | grep -o '<div class="legal-grid">.*' | grep -o '<a href="/[^"]*"><strong>' | wc -l)"
 XML="$(curl -s "http://127.0.0.1:$PORT/sitemap.xml" | grep -c '<loc>')"
 if [ "$HUMAN" = "$XML" ] && [ "$XML" -gt 0 ]; then PASS=$((PASS + 1)); echo "ok   - /sitemap and /sitemap.xml list the same $XML pages"; else FAIL=$((FAIL + 1)); echo "FAIL - /sitemap lists $HUMAN pages, /sitemap.xml $XML"; fi
-expect /robots.txt 200 'User-agent: *' 'Allow: /' 'Sitemap: https://stoots.stuxie.dev/sitemap.xml' '!Disallow'
+expect /robots.txt 200 'User-agent: *' 'Allow: /' 'Sitemap: https://stoots.org/sitemap.xml' '!Disallow'
 expect /api/health 200 '"status":"ok"' '"mode":"live"' "\"version\":\"$VERSION\"" '"env":"production"'
 expect_header /api/health 'Content-Type: application/json'
 expect /site.webmanifest 200 '"name": "Stoots"' '"theme_color": "#e22c5b"' '"display": "standalone"' '"start_url": "/"' '"/static/img/icon-192.png"' '"/static/img/icon-512.png"' '"/static/img/icon-maskable-512.png"' '"purpose": "maskable"'
@@ -130,17 +130,21 @@ ICON_TAGS=("<link rel=\"icon\" href=\"/favicon.ico?v=$VERSION\" sizes=\"48x48\">
 for p in $PAGES; do expect "$p" 200 "${ICON_TAGS[@]}"; done
 expect /no-such-page 404 "${ICON_TAGS[@]}" "$NOT_FOUND" 'Go home' 'name="robots" content="noindex"'
 # A second address (SITE_ALT_URLS) keeps its visitors on it; search engines are still pointed at the main address.
-expect -H alt.stoots.example / 200 'property="og:url" content="https://alt.stoots.example/"' 'rel="canonical" href="https://stoots.stuxie.dev/"'
-expect -H alt.stoots.example /robots.txt 200 'Sitemap: https://stoots.stuxie.dev/sitemap.xml' '!alt.stoots.example'
+expect -H alt.stoots.example / 200 'property="og:url" content="https://alt.stoots.example/"' 'rel="canonical" href="https://stoots.org/"'
+expect -H alt.stoots.example /robots.txt 200 'Sitemap: https://stoots.org/sitemap.xml' '!alt.stoots.example'
 expect_header / '!Set-Cookie'
 expect_header / '!X-Robots-Tag'
 expect_header / "Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self';"
 expect_header /home 'Location: /'
-expect_header /docs 'Location: https://docs.stoots.stuxie.dev'
+expect_header /docs 'Location: https://docs.stoots.org'
 expect_header /github 'Location: https://github.com/StuxieDev/Stoots'
 expect_header /privacy 'Location: /legal/privacy'
 expect_header /legal/ 'Location: /legal'
-expect_header -H www.stoots.stuxie.dev /legal 'Location: https://stoots.stuxie.dev/legal'
+expect_header -H www.stoots.org /legal 'Location: https://stoots.org/legal'
+# The old address, with and without www., goes to the same page (and query) on the new one.
+expect_header -H stoots.stuxie.dev /legal/privacy 'Location: https://stoots.org/legal/privacy'
+expect_header -H www.stoots.stuxie.dev '/changelog?x=1' 'Location: https://stoots.org/changelog?x=1'
+expect_header -H stoots.stuxie.dev / 'Location: https://stoots.org/'
 # Stoots' colours and the house changelog badges.
 expect /static/css/site.css 200 '#e22c5b' '#123791' 'prefers-color-scheme: dark' 'prefers-reduced-motion' '.prose h3 .cl-badge.cl-added { background: #2ecc71; }' '.prose h3 .cl-badge.cl-changed { background: #3ba7ff; }' '.prose h3 .cl-badge.cl-fixed { background: #ffa64d; }' '.prose h3 .cl-badge.cl-removed { background: #ff4d4d; }' '.prose h3 .cl-badge.cl-security { background: #b06bff; }' '.prose h3 .cl-badge.cl-deprecated { background: #8a8a94; }' '!@font-face'
 for f in favicon.svg favicon.ico apple-touch-icon.png site.webmanifest static/img/icon-32.png static/img/icon-192.png static/img/icon-512.png static/img/icon-maskable-512.png static/img/logo.svg static/img/logo.png static/img/og.png; do
@@ -164,14 +168,14 @@ else FAIL=$((FAIL + 1)); echo "FAIL - .htaccess caches files without ?v= for goo
 
 echo "# Coming soon mode (how live and staging launch)"
 start 0 0 1 0
-expect / 200 "$SOON" 'Stoots on GitHub' 'href="https://github.com/StuxieDev/Stoots"' 'Read the docs' 'href="https://docs.stoots.stuxie.dev"' 'img/logo.svg?v=' 'A fast, light, safety-focused fediverse server.' "${ICON_TAGS[@]}" '!What is Stoots?'
+expect / 200 "$SOON" 'Stoots on GitHub' 'href="https://github.com/StuxieDev/Stoots"' 'Read the docs' 'href="https://docs.stoots.org"' 'img/logo.svg?v=' 'A fast, light, safety-focused fediverse server.' "${ICON_TAGS[@]}" '!What is Stoots?'
 expect /anything 200 "$SOON"
 expect /legal 200 'Boring Legal Stuff' '!coming soon'
 expect /legal/privacy 200 'Privacy Policy' '!coming soon'
 expect /changelog 200 'cl-badge'
 expect /sitemap 200 '<h1>Sitemap</h1>'
 expect /sitemap.xml 200 '<urlset'
-expect /robots.txt 200 'Sitemap: https://stoots.stuxie.dev/sitemap.xml'
+expect /robots.txt 200 'Sitemap: https://stoots.org/sitemap.xml'
 expect /api/health 200 '"mode":"coming-soon"'
 for c in "$ROOT/deploy/live.config.php" "$ROOT/deploy/staging.config.php"; do
     if grep -qF "define('COMING_SOON_MODE', false);" "$c"; then PASS=$((PASS + 1)); echo "ok   - ${c##*/} launches the real site"; else FAIL=$((FAIL + 1)); echo "FAIL - ${c##*/} should launch the real site (the site is out of coming soon)"; fi
@@ -208,11 +212,11 @@ expect /?debug 200 'Debug' 'href="/legal?debug"' 'Coming soon mode is on' "$HOME
 
 echo "# Staging (SITE_ENV staging, on a made-up local address): crawlers let in only to see the noindex; no sitemap advertised"
 ENV=staging SITE=https://staging.stoots.example start 0 0 0 0
-expect / 200 "$HOME_TEXT" 'name="robots" content="noindex, nofollow"' '!rel="canonical"' '<strong>Staging</strong>' 'href="https://stoots.stuxie.dev">Go to the live site</a>'
+expect / 200 "$HOME_TEXT" 'name="robots" content="noindex, nofollow"' '!rel="canonical"' '<strong>Staging</strong>' 'href="https://stoots.org">Go to the live site</a>'
 for p in $PAGES; do expect "$p" 200 'name="robots" content="noindex, nofollow"' '<strong>Staging</strong>'; done
 for p in / /legal /sitemap.xml /robots.txt /api/health /no-such-page; do expect_header "$p" 'X-Robots-Tag: noindex, nofollow'; done
 expect /robots.txt 200 'staging copy' 'User-agent: *' 'Allow: /' '!Disallow' '!Sitemap:'
-expect /sitemap.xml 200 '<loc>https://staging.stoots.example/</loc>' '!https://stoots.stuxie.dev/'
+expect /sitemap.xml 200 '<loc>https://staging.stoots.example/</loc>' '!https://stoots.org/'
 expect /api/health 200 '"env":"staging"'
 ENV=staging SITE=https://staging.stoots.example start 0 0 1 1
 expect / 200 "$SOON" 'name="robots" content="noindex, nofollow"'

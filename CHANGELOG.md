@@ -5,6 +5,17 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.6 — 2026-12-23
+
+### Changed
+
+- The site moves to [stoots.org](https://stoots.org), and the docs links to [docs.stoots.org](https://docs.stoots.org). Canonical links, the sitemap and robots.txt use the new address
+- The live site deploys to the `stoots.org` folder and staging to `stoots.org-staging`. The first deploy to the new live folder carries over the server's own `config.php` (and `maintenance.flag`, if set) from the old one and moves its `SITE_URL` to stoots.org
+
+### Fixed
+
+- Requests to the old address, stoots.stuxie.dev (with or without www.), are sent to the same page on stoots.org with a permanent redirect
+
 ## v0.2.5 — 2026-12-22
 
 ### Added
