@@ -7,7 +7,7 @@ $mail = '<a href="mailto:' . e($s['email']) . '">' . e($s['email']) . '</a>';
 render_legal_page('privacy', <<<HTML
 <h2>The short version</h2>
 <p>This website tells you about Stoots. There are no accounts, no forms, no analytics, no ads and no tracking. We don't collect anything about you on purpose, and nothing is stored on your device.</p>
-<p>This policy covers this website, stoots.stuxie.dev, only. A fediverse server that runs the Stoots software is run by its own admins, under their own privacy policy, not ours.</p>
+<p>This policy covers this website, stoots.org, only. A fediverse server that runs the Stoots software is run by its own admins, under their own privacy policy, not ours.</p>
 
 <h2>Who we are</h2>
 <p>This site is run by StuxieDev, which makes Stoots, and StuxieDev is the controller for the little personal data described here. Details are on the <a href="/legal/imprint">Imprint</a> page. Privacy contact: {$mail}.</p>

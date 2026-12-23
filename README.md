@@ -6,11 +6,11 @@
 
 ### *A fast, light, safety-focused fediverse server.*
 
-The source for [stoots.stuxie.dev](https://stoots.stuxie.dev), the website of
+The source for [stoots.org](https://stoots.org), the website of
 [Stoots](https://github.com/StuxieDev/Stoots): StuxieDev's own fediverse (ActivityPub) server software, a hard fork of
 GoToSocial (also referred to as a "spite fork"), with Phanpy being bundled in as its web app. All original work belongs
 to the GoToSocial and Phanpy developers; over time Stoots will move away from both codebases. The site says what Stoots is and does, shows how to get started or move a GoToSocial server over, and
-links to the [docs](https://docs.stoots.stuxie.dev), the [source](https://github.com/StuxieDev/Stoots) and the
+links to the [docs](https://docs.stoots.org), the [source](https://github.com/StuxieDev/Stoots) and the
 [releases](https://github.com/StuxieDev/Stoots/releases).
 
 - A home page with where Stoots comes from, its features, a Docker Compose example, moving from GoToSocial, and the servers running it
@@ -73,7 +73,7 @@ On Windows, use `dev-server.bat`. In dev mode the real site always shows; add `?
 
 | Setting | Default | What it does |
 |---|---|---|
-| `SITE_URL` | `https://stoots.stuxie.dev` | Canonical links, Open Graph and the sitemap |
+| `SITE_URL` | `https://stoots.org` | Canonical links, Open Graph and the sitemap |
 | `SITE_ALT_URLS` | `[]` | Other addresses serving the same copy; visitors stay on the one they came in on |
 | `COMING_SOON_MODE` | `false` | Every address shows the coming soon page, apart from `/legal…`, `/changelog`, `/roadmap` and `/sitemap` |
 | `BETA_MODE` | `true` | Shows a "Beta" tag beside the name on every page. Set to `false` once Stoots leaves beta |
@@ -88,7 +88,7 @@ On Windows, use `dev-server.bat`. In dev mode the real site always shows; add `?
 
 Work and releases happen on `test`; `staging` and `main` change only through pull requests (see
 [CONTRIBUTING.md](CONTRIBUTING.md#branches-and-going-live)). `.github/workflows/deploy.yml` deploys `staging` to the
-staging site and `main` to <https://stoots.stuxie.dev> over SSH with `scripts/deploy.sh`. The site is hosted on
+staging site and `main` to <https://stoots.org> over SSH with `scripts/deploy.sh`. The site is hosted on
 Stuxedo. Deploys need these repository secrets; until they're set, the deploy step skips itself with a note:
 
 | Secret | What it is |
@@ -99,9 +99,9 @@ Stuxedo. Deploys need these repository secrets; until they're set, the deploy st
 | `DEPLOY_KNOWN_HOSTS` | The host's key line(s): `ssh-keyscan -p 22 <DEPLOY_HOST>` |
 | `STAGING_URL` | The staging site's address (`https://…`). It is never written in this repository: the deploy fills it into staging's `config.php` and uses it for the health check |
 | `DEPLOY_PORT` | Optional, default 22 |
-| `STAGING_PATH` | Optional: the staging site's folder on the server, default `stoots-staging` |
+| `STAGING_PATH` | Optional: the staging site's folder on the server, default `stoots.org-staging` |
 
-Both sites live in StuxieDev's Stuxedo Web account: live in `~/stoots`, staging in `~/stoots-staging`, each with its `public/` folder as the domain's document root. The secrets are set per GitHub environment (`live`, `staging`).
+Both sites live in StuxieDev's Stuxedo Web account: live in `~/stoots.org`, staging in `~/stoots.org-staging`, each with its `public/` folder as the domain's document root. The secrets are set per GitHub environment (`live`, `staging`).
 
 The first deploy to each site creates its `config.php` from `deploy/<site>.config.php`; after that the server's own
 `config.php` is never overwritten, so switch `COMING_SOON_MODE`, `BETA_MODE` and the rest there (a new line like

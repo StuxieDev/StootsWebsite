@@ -11,7 +11,7 @@
 // The public address of the site: canonical links, Open Graph tags and the sitemap. Local dev runs use whatever host
 // the dev server answers on instead.
 if (!defined('SITE_URL')) {
-    define('SITE_URL', 'https://stoots.stuxie.dev');
+    define('SITE_URL', 'https://stoots.org');
 }
 
 // Other addresses that serve this same copy, if any (none yet). A visitor on one of them gets links, Open Graph tags

@@ -9,6 +9,9 @@
 #                   not, the folder itself works too (see deploy/root.htaccess).
 #   DEPLOY_CONFIG   optional: a settings file (e.g. deploy/staging.config.php) uploaded as config.php, only if the
 #                   server has no config.php yet. After that the server's config.php is its own.
+#   DEPLOY_OLD_PATH optional: the site's previous folder. If DEPLOY_PATH has no config.php (or maintenance.flag) yet,
+#                   they're copied from there first, so a site moved to a new folder keeps the server's own settings.
+#                   The old folder itself is left as it is.
 #   DEPLOY_SITE_URL optional: the copy's address, written into DEPLOY_CONFIG in place of __SITE_URL__ (staging's
 #                   address isn't kept in the repository, so deploy.yml passes it from the STAGING_URL secret)
 #   DEPLOY_KEY      optional: the SSH private key to use (default: ssh's own choice)
@@ -18,7 +21,7 @@
 #
 # With DEPLOY_HOST empty, DEPLOY_PATH is a local folder: handy for testing what would be uploaded.
 #
-#   DEPLOY_HOST=... DEPLOY_USER=... DEPLOY_PATH=stoots.stuxie.dev DEPLOY_CONFIG=deploy/live.config.php \
+#   DEPLOY_HOST=... DEPLOY_USER=... DEPLOY_PATH=stoots.org DEPLOY_CONFIG=deploy/live.config.php \
 #     DEPLOY_KEY="$HOME/.ssh/stoots_deploy" bash scripts/deploy.sh
 #
 # How: the files go up as one tar stream, and a single command on the server unpacks them into a temporary folder
@@ -40,6 +43,8 @@ PORT="${DEPLOY_PORT:-22}"
 DRY="${DEPLOY_DRY_RUN:-0}"
 CONFIG="${DEPLOY_CONFIG:-}"
 case "$DEPLOY_PATH" in *[!A-Za-z0-9._/~-]*) echo "DEPLOY_PATH may only use letters, digits and . _ / ~ -" >&2; exit 1 ;; esac
+OLD="${DEPLOY_OLD_PATH:-}"
+case "$OLD" in *[!A-Za-z0-9._/~-]*) echo "DEPLOY_OLD_PATH may only use letters, digits and . _ / ~ -" >&2; exit 1 ;; esac
 [ -z "$CONFIG" ] || [ -f "$CONFIG" ] || { echo "DEPLOY_CONFIG: no file $CONFIG" >&2; exit 1; }
 
 DIRS=(public views)
@@ -79,6 +84,15 @@ STEPS=(
     "$RSYNC --filter='P /.well-known/' --exclude='/.well-known/' \"\$new/public/\" $P/public/"
     "$RSYNC \"\$new/views/\" $P/views/"
 )
+# A site moved to a new folder starts from the old folder's own config.php (and maintenance.flag, if it has one),
+# once: only while the new folder has no config.php yet.
+if [ -n "$OLD" ]; then
+    if [ "$DRY" = "1" ]; then
+        STEPS+=("([ -e $P/config.php ] || [ ! -f $OLD/config.php ] || echo 'would copy config.php (and maintenance.flag, if any) from $OLD')")
+    else
+        STEPS+=("([ -e $P/config.php ] || [ ! -f $OLD/config.php ] || (cp -p $OLD/config.php $P/config.php && ([ ! -f $OLD/maintenance.flag ] || cp -p $OLD/maintenance.flag $P/maintenance.flag) && echo 'config.php copied from $OLD.'))")
+    fi
+fi
 for f in "${FILES[@]}"; do
     if [ "$DRY" = "1" ]; then STEPS+=("(cmp -s \"\$new/$f\" $P/$f || echo \"would update $f\")"); else STEPS+=("cp \"\$new/$f\" $P/$f"); fi
 done
@@ -88,6 +102,8 @@ if [ "$DRY" = "1" ]; then
 else
     STEPS+=("cp \"\$new/_deploy/root.htaccess\" $P/.htaccess")
     [ -z "$CONFIG" ] || STEPS+=("([ -f $P/config.php ] && echo 'config.php kept (the server'\"'\"'s own).' || (cp \"\$new/_deploy/config.php\" $P/config.php && echo 'config.php created from $CONFIG.'))")
+    # The move to stoots.org: a config.php still naming the old address is changed to the new one, once.
+    STEPS+=("(! grep -q \"'https://stoots.stuxie.dev'\" $P/config.php 2>/dev/null || (sed -i \"s|'https://stoots.stuxie.dev'|'https://stoots.org'|\" $P/config.php && echo 'config.php: SITE_URL moved to https://stoots.org.'))")
 fi
 STEPS+=("rm -rf \"\$new\"" "echo '$DONE'")
 REMOTE="${STEPS[0]}"
