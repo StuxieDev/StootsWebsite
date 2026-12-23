@@ -5,6 +5,16 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.8 — 2026-12-23
+
+### Fixed
+
+- Every page answered 404 after the move to stoots.org. The deploy put a fallback `.htaccess` in the site's folder, beside `public/`, that sent every request into `public/`; the web host now applies it to requests under `public/` as well, so `/favicon.svg` became `public/public/favicon.svg`. The deploy no longer uploads it and removes the copy it left on the server. The domain's document root must be the folder's `public/`
+
+### Removed
+
+- `deploy/root.htaccess`, the fallback for hosts that can't point a domain at `public/`
+
 ## v0.2.7 — 2026-12-23
 
 ### Fixed

@@ -49,7 +49,7 @@ public/              document root: index.php, .htaccess, favicon.svg, favicon.i
   static/            css/site.css, img/ (logo.svg, logo.png, the icon-*.png set, og.png share image)
 views/               bootstrap, site, layout, prose, home, changelog, sitemap, legal and the legal pages, holding, 404
 scripts/             deploy.sh (deploy over SSH), make-icons.php (rebuilds the icons and share image from the logo)
-deploy/              the live and staging settings, the fallback root .htaccess
+deploy/              the live and staging settings
 tests/               pages.sh, changelog.php, version.sh
 dev-server.sh/.bat   local dev server
 commit.sh/.bat       release: commit and tag the version in VERSION.md
