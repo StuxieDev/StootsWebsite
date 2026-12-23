@@ -145,6 +145,9 @@ expect_header -H www.stoots.org /legal 'Location: https://stoots.org/legal'
 expect_header -H stoots.stuxie.dev /legal/privacy 'Location: https://stoots.org/legal/privacy'
 expect_header -H www.stoots.stuxie.dev '/changelog?x=1' 'Location: https://stoots.org/changelog?x=1'
 expect_header -H stoots.stuxie.dev / 'Location: https://stoots.org/'
+# The old docs address, pointed at this site by the web host, goes to the same page on docs.stoots.org.
+expect_header -H docs.stoots.stuxie.dev /getting_started/migrating/ 'Location: https://docs.stoots.org/getting_started/migrating/'
+expect_header -H docs.stoots.stuxie.dev / 'Location: https://docs.stoots.org/'
 # Stoots' colours and the house changelog badges.
 expect /static/css/site.css 200 '#e22c5b' '#123791' 'prefers-color-scheme: dark' 'prefers-reduced-motion' '.prose h3 .cl-badge.cl-added { background: #2ecc71; }' '.prose h3 .cl-badge.cl-changed { background: #3ba7ff; }' '.prose h3 .cl-badge.cl-fixed { background: #ffa64d; }' '.prose h3 .cl-badge.cl-removed { background: #ff4d4d; }' '.prose h3 .cl-badge.cl-security { background: #b06bff; }' '.prose h3 .cl-badge.cl-deprecated { background: #8a8a94; }' '!@font-face'
 for f in favicon.svg favicon.ico apple-touch-icon.png site.webmanifest static/img/icon-32.png static/img/icon-192.png static/img/icon-512.png static/img/icon-maskable-512.png static/img/logo.svg static/img/logo.png static/img/og.png; do

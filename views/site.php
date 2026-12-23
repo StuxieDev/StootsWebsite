@@ -29,8 +29,13 @@ function site(): array
             // Servers running Stoots, shown on the home page.
             'servers' => ['social.stuxie.dev', 'social.ridgwell.family'],
             'domain' => 'stoots.org',
-            // Where the site used to live. Requests to these (and their www.) are sent to the same page on SITE_URL.
-            'old_domains' => ['stoots.stuxie.dev'],
+            // Where the site and the docs used to live: host => where its requests go now (the same path and
+            // query on the new address, as a permanent redirect). The web host points these hosts at this site.
+            'old_hosts' => [
+                'stoots.stuxie.dev' => '',
+                'www.stoots.stuxie.dev' => '',
+                'docs.stoots.stuxie.dev' => 'https://docs.stoots.org',
+            ],
             // The live site's address, for the staging banner's link (each copy's own address is SITE_URL).
             'live_url' => 'https://stoots.org',
             'email' => 'hello@stuxie.dev',

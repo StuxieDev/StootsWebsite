@@ -5,8 +5,8 @@
 #   DEPLOY_HOST     the SSH host
 #   DEPLOY_USER     the SSH username
 #   DEPLOY_PATH     the site's folder on the server (it holds public/ and views/), relative to the SSH login's home
-#                   folder or absolute. Point the domain's document root at its public/ if the host allows it; if
-#                   not, the folder itself works too (see deploy/root.htaccess).
+#                   folder or absolute. The domain's document root must be its public/: nothing outside public/
+#                   (views/, config.php...) is ever served.
 #   DEPLOY_CONFIG   optional: a settings file (e.g. deploy/staging.config.php) uploaded as config.php, only if the
 #                   server has no config.php yet. After that the server's config.php is its own.
 #   DEPLOY_OLD_PATH optional: the site's previous folder. If DEPLOY_PATH has no config.php (or maintenance.flag) yet,
@@ -29,8 +29,11 @@
 # multi-line or contains "set -e", so the server's part is one line of steps chained with && (each runs only if the
 # one before worked).
 #
-# What's uploaded: public/, views/, VERSION.md, CHANGELOG.md, config.example.php and deploy/root.htaccess (as
-# .htaccess). Files the server keeps for itself are never touched: config.php, maintenance.flag, public/.well-known/ (HTTPS
+# What's uploaded: public/, views/, VERSION.md, CHANGELOG.md and config.example.php. Earlier versions also put a
+# fallback .htaccess in the site's folder (beside public/) that sent every request into public/. The host applies a
+# parent folder's .htaccess to requests under public/ too, so that file sent /favicon.svg to public/public/favicon.svg
+# and every page 404'd; each deploy now removes it (only that file: it starts with "# Uploaded by scripts/deploy.sh").
+# Files the server keeps for itself are never touched: config.php, maintenance.flag, public/.well-known/ (HTTPS
 # certificate checks) and anything else outside those folders. Inside public/ and views/, files removed from the
 # repo are removed from the server too, so the server matches the repo.
 set -euo pipefail
@@ -49,7 +52,7 @@ case "$OLD" in *[!A-Za-z0-9._/~-]*) echo "DEPLOY_OLD_PATH may only use letters, 
 
 DIRS=(public views)
 FILES=(VERSION.md CHANGELOG.md config.example.php)
-for s in "${DIRS[@]}" "${FILES[@]}" deploy/root.htaccess; do [ -e "$s" ] || { echo "Missing $s - run this from the repository." >&2; exit 1; }; done
+for s in "${DIRS[@]}" "${FILES[@]}"; do [ -e "$s" ] || { echo "Missing $s - run this from the repository." >&2; exit 1; }; done
 
 RSYNC="rsync -a --delete --itemize-changes"
 DONE="Deployed v$(tr -d '[:space:]' < VERSION.md)."
@@ -60,7 +63,6 @@ P="$DEPLOY_PATH"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/_deploy"
-cp deploy/root.htaccess "$STAGE/_deploy/root.htaccess"
 if [ -n "$CONFIG" ]; then
     if grep -q '__SITE_URL__' "$CONFIG"; then
         # A settings file whose address isn't in the repository (staging's): fill it in from DEPLOY_SITE_URL.
@@ -97,10 +99,10 @@ for f in "${FILES[@]}"; do
     if [ "$DRY" = "1" ]; then STEPS+=("(cmp -s \"\$new/$f\" $P/$f || echo \"would update $f\")"); else STEPS+=("cp \"\$new/$f\" $P/$f"); fi
 done
 if [ "$DRY" = "1" ]; then
-    STEPS+=("(cmp -s \"\$new/_deploy/root.htaccess\" $P/.htaccess || echo 'would update .htaccess')")
+    STEPS+=("(! grep -qs '^# Uploaded by scripts/deploy.sh' $P/.htaccess || echo 'would remove the old fallback .htaccess')")
     [ -z "$CONFIG" ] || STEPS+=("([ -f $P/config.php ] && echo 'config.php kept' || echo 'would create config.php from $CONFIG')")
 else
-    STEPS+=("cp \"\$new/_deploy/root.htaccess\" $P/.htaccess")
+    STEPS+=("(! grep -qs '^# Uploaded by scripts/deploy.sh' $P/.htaccess || (rm -f $P/.htaccess && echo 'Removed the old fallback .htaccess.'))")
     [ -z "$CONFIG" ] || STEPS+=("([ -f $P/config.php ] && echo 'config.php kept (the server'\"'\"'s own).' || (cp \"\$new/_deploy/config.php\" $P/config.php && echo 'config.php created from $CONFIG.'))")
     # The move to stoots.org: a config.php still naming the old address is changed to the new one, once.
     STEPS+=("(! grep -q \"'https://stoots.stuxie.dev'\" $P/config.php 2>/dev/null || (sed -i \"s|'https://stoots.stuxie.dev'|'https://stoots.org'|\" $P/config.php && echo 'config.php: SITE_URL moved to https://stoots.org.'))")
