@@ -5,6 +5,12 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.7 — 2026-12-23
+
+### Fixed
+
+- The old addresses keep the page you asked for: stoots.stuxie.dev/legal goes to stoots.org/legal, and the old docs address docs.stoots.stuxie.dev goes to the same page on docs.stoots.org. The web host points both old addresses at this site, which sends them on
+
 ## v0.2.6 — 2026-12-23
 
 ### Changed

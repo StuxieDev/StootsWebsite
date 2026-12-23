@@ -9,13 +9,13 @@ require dirname(__DIR__) . '/views/bootstrap.php';
 
 $path = site_request_path();
 
-// The site's old addresses (site()['old_domains'], with or without www.): the same page on the main address.
+// The old addresses (site()['old_hosts']): the same page on the new one. An empty target means SITE_URL.
+$oldHosts = site()['old_hosts'];
 $requestHost = site_request_host();
-foreach (site()['old_domains'] as $old) {
-    if ($requestHost === $old || $requestHost === 'www.' . $old) {
-        header('Location: ' . rtrim(SITE_URL, '/') . (string) ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
-        exit();
-    }
+if (isset($oldHosts[$requestHost])) {
+    $target = $oldHosts[$requestHost] !== '' ? $oldHosts[$requestHost] : SITE_URL;
+    header('Location: ' . rtrim($target, '/') . (string) ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+    exit();
 }
 
 // www.<main host> is the site under another name: one address per page.
