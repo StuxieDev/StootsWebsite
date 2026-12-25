@@ -14,6 +14,21 @@ coming soon page). Pass `--no-dev-mode` to see exactly what production serves, `
 `--no-maintenance` to switch those modes off for the run, or `--lan` to open it from a phone or tablet on the same
 network (it prints the addresses).
 
+### Checking in Safari's engine (WebKit) on Windows
+
+GNOME Web is a Safari-like browser on the same WebKit engine, and it runs in WSL's Ubuntu. To check a page in it,
+start the site inside Ubuntu (`wsl -d Ubuntu`), from the repo under `/mnt/<drive>/...`, on a different port from
+your Windows dev server, then open it:
+
+```
+./dev-server.sh 8898 &
+epiphany http://127.0.0.1:8898/
+```
+
+The window opens on the Windows desktop. It draws without the GPU, so it's slower than a real browser. Close it and
+stop the server (`kill %1`) when you're done. It's a good first check for CSS and layout, but still try a real
+iPhone or Mac before relying on it.
+
 ## Branches and going live
 
 - **`main` is what's live**, on [stoots.org](https://stoots.org). Nothing is pushed to it directly: it
