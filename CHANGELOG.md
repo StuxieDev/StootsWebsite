@@ -5,6 +5,12 @@ Fixed, Removed, Security, Deprecated. The site is **pre-stable** and uses [Seman
 `0.x.y`; its first stable release will switch to [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release
 date, plus `-1`, `-2`... for later releases the same day) for good. There is no 1.0.0. All dates UTC.
 
+## v0.2.10 — 2026-12-25
+
+### Added
+
+- The home page's Get involved and Links sections point to the new [GitHub Discussions](https://github.com/StuxieDev/Stoots/discussions) for questions, help and chat
+
 ## v0.2.9 — 2026-12-23
 
 ### Added
