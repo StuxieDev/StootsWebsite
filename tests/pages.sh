@@ -111,7 +111,7 @@ expect /legal/privacy 200 'ico.org.uk' 'Stuxedo'
 expect /legal/nope 404 "$NOT_FOUND"
 expect /changelog 200 'cl-badge' "v$VERSION" 'cl-added'
 expect /roadmap 200 '<h1>Roadmap</h1>' 'href="/roadmap"' 'ROADMAP.md' '!Leo'"'"'s own tasks'
-expect / 200 'class="beta-tag"' 'id="get-involved"' 'mailto:hello@stuxie.dev' 'want it listed here?' '/security/advisories/new'
+expect / 200 'class="beta-tag"' 'id="get-involved"' 'mailto:hello@stuxie.dev' 'want it listed here?' '/security/advisories/new' 'github.com/StuxieDev/Stoots/discussions'
 expect /sitemap 200 '<h1>Sitemap</h1>' 'legal-grid' 'href="/"' 'href="/changelog"' 'href="/roadmap"' 'href="/legal"' 'href="/legal/privacy"' 'href="/legal/terms"' 'href="/legal/cookies"' 'href="/legal/imprint"' 'href="/legal/disclaimer"' 'href="/legal/opt-out"' 'href="/sitemap.xml"'
 expect /sitemap.xml 200 '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' '<loc>https://stoots.org/</loc>' '<loc>https://stoots.org/changelog</loc>' '<loc>https://stoots.org/roadmap</loc>' '<loc>https://stoots.org/sitemap</loc>' '<loc>https://stoots.org/legal</loc>' '<loc>https://stoots.org/legal/privacy</loc>' '<loc>https://stoots.org/legal/terms</loc>' '<loc>https://stoots.org/legal/cookies</loc>' '<loc>https://stoots.org/legal/imprint</loc>' '<loc>https://stoots.org/legal/disclaimer</loc>' '<loc>https://stoots.org/legal/opt-out</loc>' '!<html'
 expect_header /sitemap.xml 'Content-Type: application/xml'
